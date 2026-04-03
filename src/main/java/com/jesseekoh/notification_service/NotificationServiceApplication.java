@@ -7,7 +7,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class NotificationServiceApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(NotificationServiceApplication.class, args);
+		var context = SpringApplication.run(NotificationServiceApplication.class, args);
+
+		var manager = context.getBean(NotificationManager.class);
+		manager.sendNotification("Skibidi");
 	}
 
 }
